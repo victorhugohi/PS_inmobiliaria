@@ -11,8 +11,8 @@ vez que el proyecto cambia algo importante.
   clientes, muestra las propiedades y las promociona en Facebook y TikTok.
 - **Qué hace hoy:** publica cada propiedad en redes sociales y responde las consultas por WhatsApp,
   una por una. Anota contactos y citas en hojas sueltas o en un cuaderno.
-- **Cómo se sabe:** conversaciones con la cliente en noviembre de 2026. Los números son estimaciones
-  suyas, todavía sin validar.
+- **Cómo se sabe:** conversaciones con la cliente en noviembre de 2026. Los datos medidos (entrevista del
+  20 de noviembre, observación del 21 y su cuaderno de octubre) están en `instrumento.md`.
 
 ## Lo que se construyó en Programación Web
 

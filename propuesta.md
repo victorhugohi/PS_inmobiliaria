@@ -16,16 +16,17 @@ atiende consultas por WhatsApp y registra contactos y citas en hojas sueltas o
 en un cuaderno. El sitio web desarrollado en Programación Web presenta
 propiedades y prepara solicitudes de visita para enviarlas por WhatsApp, pero
 no conserva esas solicitudes ni cuenta con herramientas para gestionar el
-trabajo diario de la agente.
+trabajo diario de la agente. En octubre de 2026 su cuaderno registró 38
+visitas: 6 sin número de celular, 4 sin la propiedad y 9 sin ningún
+seguimiento anotado.
 
 El proyecto propone ampliar el sitio existente con un backend en PHP y una
 base de datos MySQL para consultar el catálogo y gestionar solicitudes de
 visita, contactos, seguimientos, citas y publicaciones planificadas. El acceso
 al espacio de gestión se protegerá y se documentará un procedimiento de
-respaldo. La prioridad de las funciones, las condiciones de uso y la
-factibilidad del despliegue se validarán mediante una entrevista formal antes
-de cerrar los requerimientos. El sistema se verificará con casos de prueba y
-pruebas de uso móvil.
+respaldo. La prioridad la fijó la cliente en la entrevista: primero que no se
+pierda ninguna visita, después el seguimiento y al final las publicaciones. El
+sistema se verificará con casos de prueba y pruebas de uso móvil.
 
 ## Introducción
 
@@ -37,12 +38,11 @@ falta de un registro centralizado para sus contactos, solicitudes de visita y
 actividades.
 
 La propuesta describe el contexto del cliente, el problema identificado, los
-objetivos, la justificación, la factibilidad, el alcance y el cronograma. La
-entrevista formal todavía está pendiente; por ello, las necesidades y
-condiciones que aún no se han confirmado se presentan como aspectos por
-validar, no como resultados comprobados. El análisis y la construcción
-posteriores definirán los requerimientos, el modelo de datos, la
-implementación, las pruebas y, si se confirma su viabilidad, el despliegue.
+objetivos, la justificación, la factibilidad, el alcance y el cronograma. Los
+datos provienen de una entrevista con la cliente, de la observación de una
+mañana de su trabajo y de la revisión de su cuaderno de citas, registradas en
+el anexo `instrumento.md`. El marco teórico y los requerimientos continúan el
+documento en `marco-teorico.md` y `requerimientos.md`.
 
 ---
 
@@ -52,8 +52,8 @@ implementación, las pruebas y, si se confirma su viabilidad, el despliegue.
 construyendo un producto de software funcional, acompañado de la documentación
 de ingeniería que respalda las decisiones tomadas.
 
-No es una monografía: no se estudia el estado del arte de los CRM, se construye
-uno. No es una investigación: no se responde una pregunta abierta, se resuelve
+No es una monografía: el marco teórico compara las herramientas que ya existen
+para decidir, pero el producto es un sistema construido, no un estudio. No es una investigación: no se responde una pregunta abierta, se resuelve
 un problema conocido. Tampoco es un proyecto de grado: no se exige aporte
 original ni defensa ante tribunal; este módulo es preparación para esa etapa.
 
@@ -94,12 +94,14 @@ prepara pedidos de visita para enviar por WhatsApp, pero no conserva esos
 pedidos. No existe en el sitio un espacio para que la agente centralice sus
 contactos, seguimientos, citas y publicaciones.
 
-**Fuente de esta información:** conversaciones iniciales con la cliente en
-noviembre de 2026 y la memoria del sitio elaborado en Programación Web. La
-frecuencia de las actividades, la cantidad de contactos y citas, las pérdidas
-que pudiera haber y cualquier otro dato cuantitativo siguen pendientes de
-validación en una entrevista formal. La relación laboral o comercial con una
-franquicia también debe confirmarse antes de incluirla en el documento.
+Recibe entre 10 y 15 consultas por WhatsApp al día, y una de cada cuatro
+termina en un pedido de visita. Cada noche revisa el cuaderno para saber qué
+visitas tiene al día siguiente.
+
+**Fuente de esta información:** entrevista con la cliente por videollamada, 20
+de noviembre de 2026; observación directa de su trabajo, 21 de noviembre de
+2026, de 09:00 a 11:00; y revisión de su cuaderno de citas de octubre de 2026,
+con su autorización y sin copiar datos de sus clientes.
 
 ---
 
@@ -111,23 +113,25 @@ a quienes buscan propiedades, pero no conserva las solicitudes de visita ni
 ofrece a la agente un registro centralizado de contactos y actividades. La
 planificación de publicaciones también queda fuera del sitio.
 
-Con la información disponible se identifica una necesidad de centralización,
-no una cantidad comprobada de pérdidas. La entrevista formal deberá confirmar
-cómo se registran actualmente las consultas, los seguimientos y las citas,
-cómo se organiza la promoción, y cuáles de esas dificultades son prioritarias
-para la cliente.
+En octubre de 2026 el cuaderno registró 38 visitas: 6 sin número de celular, 4
+sin la propiedad y 9 sin ninguna anotación de seguimiento posterior. Hace dos
+semanas una persona llegó a una visita anotada para otro día, y la agente no
+pudo atenderla (S. Garcia, comunicación personal, 20 de noviembre de 2026). La
+observación del 21 de noviembre mostró dónde se pierde el dato: una visita
+acordada por mensaje a las 10:10 quedó sin anotar, para pasarla "en la tarde".
 
 ### Árbol de problemas
 
 ```
-   EFECTOS      Riesgo de perder el historial de consultas y seguimientos
-                Dificultad para consultar las citas y actividades pendientes
-                Falta de una vista central de publicaciones planificadas
+   EFECTOS      Visitas perdidas por una fecha mal anotada
+                9 de 38 visitas de octubre sin seguimiento
+                3 minutos para encontrar un pedido anterior en WhatsApp
                           ↑
-   PROBLEMA     La agente no cuenta con un registro digital centralizado para
-   CENTRAL      gestionar contactos, pedidos de visita y actividades
+   PROBLEMA     Las visitas se registran a mano, incompletas y sin
+   CENTRAL      seguimiento: 10 de 38 sin celular o sin propiedad en octubre
                           ↑
-   CAUSAS       Los contactos y citas se anotan en hojas sueltas o en un cuaderno
+   CAUSAS       Las visitas se acuerdan por mensaje y se anotan después,
+                a mano, en un cuaderno
                 El sitio público prepara los pedidos de visita para WhatsApp,
                 pero no los almacena
                 El sitio no incluye herramientas para organizar seguimientos
@@ -136,11 +140,10 @@ para la cliente.
 
 ### Problema central
 
-> La agente inmobiliaria Sharaon Garcia no cuenta con un sistema digital
-> centralizado para registrar y consultar sus contactos, pedidos de visita y
-> actividades de seguimiento y promoción; la información disponible se
-> distribuye entre anotaciones en papel, WhatsApp y un sitio público que no
-> almacena los pedidos.
+> La agente inmobiliaria Sharaon Garcia registra sus visitas a mano, después
+> de acordarlas por WhatsApp: en octubre de 2026, 10 de sus 38 visitas quedaron
+> sin el celular o sin la propiedad, y 9 sin seguimiento. El sitio público
+> prepara los pedidos de visita, pero no los almacena.
 
 ---
 
@@ -169,9 +172,11 @@ Sharaon Garcia gestione contactos, visitas y publicaciones desde su celular.
 **Práctica.** La propuesta extiende una página pública que ya permite consultar
 propiedades y preparar pedidos de visita. Al persistir esos pedidos y ofrecer
 un espacio de gestión, la agente podrá consultar en un solo sistema los
-contactos y actividades que registre. El proyecto no presupone que hoy se
-pierdan citas ni promete que el sistema aumentará las ventas; esos resultados
-y la prioridad de las funciones se validarán con la cliente.
+contactos y actividades que registre. El pedido que llega del sitio queda
+guardado con todos sus datos, lo que ataca las 10 visitas de octubre anotadas
+sin celular o sin propiedad, y las visitas del día se consultan en el celular
+en lugar de buscar 3 minutos en WhatsApp. El proyecto no promete que el
+sistema aumentará las ventas, porque eso no depende solo de él.
 
 **Técnica.** Se mantiene el formato web del producto existente, que ya se
 adapta a pantallas desde 320 px. Se propone PHP y MySQL para guardar los datos
@@ -197,18 +202,17 @@ compatible. El sitio actual no equivale todavía a un sistema con persistencia:
 las propiedades se actualizan editando el JSON, y el pedido de visita no se
 guarda.
 
-**Operativa.** El sistema se diseña para la agente y para el uso desde un
-teléfono. Antes de cerrar las pantallas y el flujo diario, se validarán con
-ella las tareas prioritarias y su disposición a registrar los datos. El tiempo
-de registro y la facilidad de uso se medirán con pruebas, no se darán por
-supuestos.
+**Operativa.** La agente ya usa el celular todo el día para atender
+consultas: en la calle trabaja solo con él, con una mano, y en la noche, a
+veces, con una laptop. El sistema se diseña para ese uso, desde 360 px de
+ancho y con botones grandes. Ella misma fijó las prioridades de la primera
+versión.
 
-*Riesgos identificados:* que el sistema no se adapte al uso real de la agente,
-que el flujo móvil resulte lento o que los datos de contacto queden expuestos.
-Se mitigarán validando los requisitos con la cliente, probando las pantallas en
-un teléfono y limitando el acceso al espacio de gestión. El umbral de tiempo
-aceptable para registrar una actividad se acordará con ella durante la
-validación.
+*Riesgo identificado:* en algunas zonas de la ciudad la señal de datos se
+corta, y sin conexión no se puede consultar el panel. Se mitiga con el cuaderno
+como respaldo para lo que se acuerde sin señal; el pedido que envía una persona
+desde el sitio se guarda en el servidor aunque la agente no tenga señal en ese
+momento.
 
 **Económica.** El desarrollo se realiza como parte del módulo, sin costo para
 la cliente. La operación anual estimada es:
@@ -219,9 +223,12 @@ la cliente. La operación anual estimada es:
 | Dominio | 250 |
 | **Total** | **600** |
 
-Estos montos son estimaciones preliminares, no cotizaciones. Se confirmarán
-con proveedores antes de recomendar el despliegue. No se calcula retorno de
-inversión mientras no haya datos validados para estimarlo.
+Estos montos son estimaciones, no cotizaciones, y se confirmarán con
+proveedores antes del despliegue. Comparados con la alternativa comercial más
+cercana, un sistema de gestión para inmobiliarias de suscripción que cuesta
+unos Bs 2000 al año por usuaria, la solución cuesta menos de un tercio. Y una
+sola visita perdida, como la de hace dos semanas, puede ser una operación
+entera que no se concreta.
 
 ---
 
@@ -229,7 +236,7 @@ inversión mientras no haya datos validados para estimarlo.
 
 ### Alcance
 
-El sistema entregado incluye, sujeto a validar los requisitos con la cliente:
+El sistema entregado incluye, en el orden de prioridad que fijó la cliente:
 
 - el catálogo público y las zonas cargados desde MySQL en lugar de `datos.json`
 - registro de pedidos de visita enviados desde el sitio, para su consulta por
@@ -304,9 +311,5 @@ El sistema **no** incluye, y en cada caso se indica por qué:
 
 ---
 
-**Aspectos pendientes de validación.** La entrevista formal con la cliente debe
-confirmar las tareas prioritarias, el proceso actual, los datos necesarios y
-las condiciones de uso. Los costos son estimaciones preliminares y la
-factibilidad del despliegue depende de verificar un proveedor compatible. No se
-presentan cifras de operación ni resultados de observación que todavía no se
-hayan recopilado.
+**Pendiente.** Los costos de hosting y dominio son estimaciones, y el
+despliegue depende de confirmar un proveedor compatible.

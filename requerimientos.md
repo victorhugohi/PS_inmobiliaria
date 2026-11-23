@@ -53,16 +53,16 @@ Ver el marco teórico del proyecto. La forma de este documento sigue la IEEE
 
 | Id | Requerimiento | Prioridad | Origen |
 |---|---|---|---|
-| rf-01 | El sistema **debe** permitir registrar un pedido de visita con nombre, celular, propiedad, fecha y franja | alta | problema central; entrevista 20/11: los pedidos del sitio llegan mezclados con los chats |
-| rf-02 | El sistema **debe** rechazar el pedido si falta el nombre, el celular, la propiedad o la fecha, o si el celular no tiene 8 dígitos empezando con 6 o 7 | alta | cuaderno de octubre: 6 de 38 visitas sin celular y 4 sin propiedad |
-| rf-03 | El sistema **debe** listar los pedidos de visita pendientes ordenados por fecha | alta | entrevista 20/11: cada noche revisa las visitas del día siguiente |
-| rf-04 | El sistema **debe** permitir filtrar los pedidos de visita por una fecha determinada | alta | entrevista 20/11 |
-| rf-05 | El sistema **debe** permitir marcar un pedido de visita como atendido | alta | ciclo de vida del pedido |
-| rf-06 | El sistema **debe** mostrar en el panel cuántas visitas hay para hoy y cuántos pedidos siguen sin atender | media | entrevista 20/11: "ver en la mañana las visitas del día" |
-| rf-07 | El sistema **debería** permitir buscar un pedido de visita por el nombre de la persona | baja | observación 21/11: 3 minutos buscando un número en WhatsApp |
-| rf-08 | El sistema **debe** mostrar el catálogo de propiedades desde la base de datos, con su precio, su operación y si está disponible o reservada | alta | el pedido elige una propiedad; entrevista 20/11: se publicó una propiedad reservada |
-| rf-09 | El sistema **debería** mostrar en el panel cuántos prospectos tienen su próximo seguimiento para hoy | media | cuaderno de octubre: 9 de 38 visitas sin seguimiento anotado |
-| rf-10 | El sistema **debería** permitir registrar una publicación planificada con propiedad, red social, fecha y estado | baja | nota del celular: 12 publicaciones sin fecha ni estado |
+| RF-01 | El sistema **debe** permitir registrar un pedido de visita con nombre, celular, propiedad, fecha y franja | alta | problema central; entrevista 20/11: los pedidos del sitio llegan mezclados con los chats |
+| RF-02 | El sistema **debe** rechazar el pedido si falta el nombre, el celular, la propiedad o la fecha, o si el celular no tiene 8 dígitos empezando con 6 o 7 | alta | cuaderno de octubre: 6 de 38 visitas sin celular y 4 sin propiedad |
+| RF-03 | El sistema **debe** listar los pedidos de visita pendientes ordenados por fecha | alta | entrevista 20/11: cada noche revisa las visitas del día siguiente |
+| RF-04 | El sistema **debe** permitir filtrar los pedidos de visita por una fecha determinada | alta | entrevista 20/11 |
+| RF-05 | El sistema **debe** permitir marcar un pedido de visita como atendido | alta | ciclo de vida del pedido |
+| RF-06 | El sistema **debe** mostrar en el panel cuántas visitas hay para hoy y cuántos pedidos siguen sin atender | media | entrevista 20/11: "ver en la mañana las visitas del día" |
+| RF-07 | El sistema **debería** permitir buscar un pedido de visita por el nombre de la persona | baja | observación 21/11: 3 minutos buscando un número en WhatsApp |
+| RF-08 | El sistema **debe** mostrar el catálogo de propiedades desde la base de datos, con su precio, su operación y si está disponible o reservada | alta | el pedido elige una propiedad; entrevista 20/11: se publicó una propiedad reservada |
+| RF-09 | El sistema **debería** mostrar en el panel cuántos prospectos tienen su próximo seguimiento para hoy | media | cuaderno de octubre: 9 de 38 visitas sin seguimiento anotado |
+| RF-10 | El sistema **debería** permitir registrar una publicación planificada con propiedad, red social, fecha y estado | baja | nota del celular: 12 publicaciones sin fecha ni estado |
 
 ---
 

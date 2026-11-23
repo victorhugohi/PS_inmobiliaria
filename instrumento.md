@@ -169,14 +169,14 @@ fecha.
 
 | Hallazgo | Fuente | Dónde se usa |
 |---|---|---|
-| Los pedidos del sitio llegan mezclados con los demás chats | entrevista, 20/11 | registrar el pedido de visita en la base (rf-01) |
-| En octubre, 6 de 38 visitas se anotaron sin celular y 4 sin la propiedad | cuaderno de octubre | campos obligatorios y validación (rf-02) |
-| Cada noche revisa el cuaderno para ver las visitas del día siguiente | entrevista, 20/11 | listar y filtrar por fecha (rf-03, rf-04) |
+| Los pedidos del sitio llegan mezclados con los demás chats | entrevista, 20/11 | registrar el pedido de visita en la base (RF-01) |
+| En octubre, 6 de 38 visitas se anotaron sin celular y 4 sin la propiedad | cuaderno de octubre | campos obligatorios y validación (RF-02) |
+| Cada noche revisa el cuaderno para ver las visitas del día siguiente | entrevista, 20/11 | listar y filtrar por fecha (RF-03, RF-04) |
 | Hace dos semanas se perdió una visita anotada con otra fecha | entrevista, 20/11 | formulación del problema; la fecha la escribe quien pide la visita |
 | Una visita acordada a las 10:10 quedó sin anotar | observación, 21/11 | causa del problema: el paso intermedio entre acordar y anotar |
-| Buscar un pedido anterior tomó 3 minutos | observación, 21/11 | buscar por nombre (rf-07) y ver el día en pocos toques (RNF-01) |
-| 9 de 38 visitas sin seguimiento anotado | cuaderno de octubre | próximo seguimiento en el panel (rf-09) |
-| Una propiedad reservada se publicó en octubre | entrevista, 20/11 | estado de la propiedad en el catálogo (rf-08) y planificador (rf-10) |
+| Buscar un pedido anterior tomó 3 minutos | observación, 21/11 | buscar por nombre (RF-07) y ver el día en pocos toques (RNF-01) |
+| 9 de 38 visitas sin seguimiento anotado | cuaderno de octubre | próximo seguimiento en el panel (RF-09) |
+| Una propiedad reservada se publicó en octubre | entrevista, 20/11 | estado de la propiedad en el catálogo (RF-08) y planificador (RF-10) |
 | Usa el celular con una mano, caminando | observación, 21/11 | requerimientos **no funcionales**: 360 px y botones de 44 px |
 | La señal se corta en algunas zonas | entrevista y observación | desventaja de la solución en el marco teórico |
 | Los números de los interesados solo los ve ella | entrevista, 20/11 | acceso con usuario y contraseña (RNF-06, RNF-07) |
