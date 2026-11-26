@@ -1,0 +1,31 @@
+{
+  "_nota": "Datos de ejemplo: las propiedades, los precios y el número de WhatsApp son inventados. Las coordenadas son las de cada zona, aproximadas.",
+  "agente": {
+    "nombre": "Sharaon Garcia",
+    "profesion": "Agente inmobiliaria",
+    "ciudad": "La Paz",
+    "whatsapp": "70000000",
+    "horario": "Lunes a sábado, de 9:00 a 19:00"
+  },
+  "zonas": {
+    "Sopocachi":    { "lat": -16.5105, "lon": -68.1265 },
+    "Miraflores":   { "lat": -16.4985, "lon": -68.1215 },
+    "Villa Fátima": { "lat": -16.4855, "lon": -68.1185 },
+    "Obrajes":      { "lat": -16.5275, "lon": -68.1075 },
+    "Calacoto":     { "lat": -16.5405, "lon": -68.0855 },
+    "Achumani":     { "lat": -16.5300, "lon": -68.0690 },
+    "Irpavi":       { "lat": -16.5250, "lon": -68.0830 },
+    "San Miguel":   { "lat": -16.5420, "lon": -68.0780 }
+  },
+  "propiedades": [
+    { "id": 1, "titulo": "Departamento con vista a la ciudad", "tipo": "departamento", "operacion": "venta",       "zona": "Sopocachi",    "precio": 115000, "moneda": "USD", "dormitorios": 3, "banos": 2, "superficie": 120, "estado": "disponible", "destacada": true,  "imagen": "img/departamento.svg", "descripcion": "Piso 7, balcón, garaje y baulera. A dos cuadras de la plaza Abaroa." },
+    { "id": 2, "titulo": "Casa con jardín",                    "tipo": "casa",         "operacion": "venta",       "zona": "Obrajes",      "precio": 210000, "moneda": "USD", "dormitorios": 4, "banos": 3, "superficie": 280, "estado": "disponible", "destacada": true,  "imagen": "img/casa.svg",         "descripcion": "Dos plantas, jardín de 80 m², garaje para dos autos." },
+    { "id": 3, "titulo": "Departamento recién pintado",        "tipo": "departamento", "operacion": "anticrético", "zona": "Miraflores",   "precio": 30000,  "moneda": "USD", "dormitorios": 2, "banos": 1, "superficie": 85,  "estado": "disponible", "destacada": true,  "imagen": "img/departamento.svg", "descripcion": "Cerca del estadio, con cocina equipada. Contrato por dos años." },
+    { "id": 4, "titulo": "Departamento amoblado",              "tipo": "departamento", "operacion": "alquiler",    "zona": "Calacoto",     "precio": 3500,   "moneda": "Bs",  "dormitorios": 2, "banos": 2, "superficie": 90,  "estado": "disponible", "destacada": false, "imagen": "img/departamento.svg", "descripcion": "Muebles nuevos, lavandería en el edificio y seguridad las 24 horas." },
+    { "id": 5, "titulo": "Casa de dos plantas",                "tipo": "casa",         "operacion": "venta",       "zona": "Villa Fátima", "precio": 98000,  "moneda": "USD", "dormitorios": 3, "banos": 2, "superficie": 160, "estado": "disponible", "destacada": false, "imagen": "img/casa.svg",         "descripcion": "Terraza con vista al Illimani, cerca de la avenida principal." },
+    { "id": 6, "titulo": "Terreno para construir",             "tipo": "terreno",      "operacion": "venta",       "zona": "Achumani",     "precio": 135000, "moneda": "USD", "dormitorios": 0, "banos": 0, "superficie": 400, "estado": "disponible", "destacada": false, "imagen": "img/terreno.svg",      "descripcion": "Plano, con papeles al día y servicios básicos en la puerta." },
+    { "id": 7, "titulo": "Oficina en edificio corporativo",    "tipo": "oficina",      "operacion": "alquiler",    "zona": "San Miguel",   "precio": 4200,   "moneda": "Bs",  "dormitorios": 0, "banos": 1, "superficie": 70,  "estado": "reservada",  "destacada": false, "imagen": "img/oficina.svg",      "descripcion": "Planta libre, dos parqueos y sala de reuniones compartida." },
+    { "id": 8, "titulo": "Monoambiente para estudiantes",      "tipo": "departamento", "operacion": "alquiler",    "zona": "Miraflores",   "precio": 1800,   "moneda": "Bs",  "dormitorios": 1, "banos": 1, "superficie": 35,  "estado": "disponible", "destacada": false, "imagen": "img/departamento.svg", "descripcion": "A diez minutos a pie de la UMSA, con internet incluido." },
+    { "id": 9, "titulo": "Casa en condominio",                 "tipo": "casa",         "operacion": "anticrético", "zona": "Irpavi",       "precio": 45000,  "moneda": "USD", "dormitorios": 3, "banos": 2, "superficie": 150, "estado": "disponible", "destacada": false, "imagen": "img/casa.svg",         "descripcion": "Condominio cerrado con áreas verdes y parque infantil." }
+  ]
+}

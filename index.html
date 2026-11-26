@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sharaon Garcia, agente inmobiliaria en La Paz: casas, departamentos y terrenos en venta, alquiler y anticrético.">
+    <title>Sharaon Garcia · Agente inmobiliaria en La Paz</title>
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+  </head>
+  <body>
+    <!-- Con teclado, el primer Tab llega aquí y salta el menú -->
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <!-- ── Cabecera: la misma en las tres páginas ─────────────────────── -->
+    <header class="cabecera">
+      <a class="marca" href="index.html">
+        <img src="img/icono.svg" alt="" width="44" height="44">
+        <span>
+          <span class="marca-nombre">Sharaon Garcia</span>
+          <span class="marca-sub">Agente inmobiliaria · La Paz</span>
+        </span>
+      </a>
+
+      <div class="herramientas">
+        <!-- Menú accesible (Día 18): aria-expanded y aria-controls; Escape lo cierra -->
+        <button type="button" id="menu-toggle" aria-expanded="true" aria-controls="menu-principal">
+          <span aria-hidden="true">☰</span> Menú
+        </button>
+        <button type="button" id="tema-toggle" aria-pressed="false">Modo oscuro</button>
+      </div>
+
+      <nav id="menu-principal" aria-label="Principal">
+        <ul>
+          <!-- aria-current marca la página en la que se está -->
+          <li><a href="index.html" aria-current="page">Inicio</a></li>
+          <li><a href="propiedades.html">Propiedades</a></li>
+          <li><a href="contacto.html">Agenda una visita</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="contenido">
+      <!-- ── Portada ──────────────────────────────────────────────────── -->
+      <section class="portada" aria-labelledby="titulo-portada">
+        <div class="portada-texto">
+          <h1 id="titulo-portada">Tu próxima casa en La Paz</h1>
+          <p>Casas, departamentos y terrenos en venta, alquiler y anticrético. Te acompaño desde la primera visita hasta la firma.</p>
+          <!-- Lo llena inicio.js con los datos: no se escribe a mano -->
+          <p id="resumen" class="resumen"></p>
+          <p class="acciones">
+            <a class="boton" href="propiedades.html">Ver propiedades</a>
+            <a class="boton secundario" href="contacto.html">Agenda una visita</a>
+          </p>
+        </div>
+        <img class="portada-imagen" src="img/portada.svg" width="600" height="400"
+             alt="Dibujo de casas y edificios en la ladera, con el Illimani nevado al fondo">
+      </section>
+
+      <p id="estado" class="estado" role="status"></p>
+
+      <div class="columnas">
+        <div class="principal">
+          <!-- ── Destacadas: se pintan desde datos.json ──────────────── -->
+          <section class="panel" aria-labelledby="titulo-destacadas">
+            <h2 id="titulo-destacadas">Propiedades destacadas</h2>
+            <div id="destacadas" class="rejilla"></div>
+            <p><a href="propiedades.html">Ver todas las propiedades</a></p>
+          </section>
+
+          <section class="panel" aria-labelledby="titulo-como">
+            <h2 id="titulo-como">Cómo trabajo</h2>
+            <ol class="pasos">
+              <li><strong>Me cuentas qué buscas.</strong> Zona, presupuesto y cuántos dormitorios necesitas.</li>
+              <li><strong>Visitamos juntos.</strong> Te muestro solo las propiedades que encajan con lo que pediste.</li>
+              <li><strong>Te acompaño hasta la firma.</strong> Reviso que los papeles de la propiedad estén al día.</li>
+            </ol>
+          </section>
+
+          <!-- ── Preguntas frecuentes: el acordeón es de jQuery (inicio.js) ── -->
+          <section class="panel" aria-labelledby="titulo-preguntas">
+            <h2 id="titulo-preguntas">Preguntas frecuentes</h2>
+            <div class="preguntas">
+              <h3><button type="button" class="acordeon" aria-expanded="false" aria-controls="r1">¿Qué es el anticrético?</button></h3>
+              <div id="r1" class="respuesta">
+                <p>Entregas al propietario un monto en dólares y vives en la propiedad sin pagar alquiler. Al terminar el contrato, el propietario te devuelve el monto completo.</p>
+              </div>
+              <h3><button type="button" class="acordeon" aria-expanded="false" aria-controls="r2">¿Cobras por mostrar una propiedad?</button></h3>
+              <div id="r2" class="respuesta">
+                <p>No. La visita no tiene costo: la comisión la paga el propietario cuando se cierra la operación.</p>
+              </div>
+              <h3><button type="button" class="acordeon" aria-expanded="false" aria-controls="r3">Quiero vender mi casa, ¿qué necesito?</button></h3>
+              <div id="r3" class="respuesta">
+                <p>El testimonio de propiedad, el folio real actualizado y los impuestos al día. Si falta algo, te digo dónde tramitarlo.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="panel lateral" aria-labelledby="titulo-atencion">
+          <h2 id="titulo-atencion">Atención</h2>
+          <p id="horario"></p>
+          <p>Zonas: Sopocachi, Miraflores, Obrajes, Calacoto, Achumani y alrededores.</p>
+          <p><a class="boton" href="contacto.html">Agenda una visita</a></p>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="pie">
+      <p>Sharaon Garcia, agente inmobiliaria en La Paz.</p>
+      <p>Las propiedades, los precios y el número de contacto de este sitio son de ejemplo.</p>
+    </footer>
+
+    <!-- El orden importa: cada archivo usa funciones de los anteriores.
+         jQuery va desde el proyecto, no desde un CDN: funciona sin internet. -->
+    <script src="jquery-3.7.1.min.js"></script>
+    <script src="funciones.js"></script>
+    <script src="preferencias.js"></script>
+    <script src="navegacion.js"></script>
+    <script src="remoto.js"></script>
+    <script src="render.js"></script>
+    <script src="inicio.js"></script>
+  </body>
+</html>

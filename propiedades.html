@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Casas, departamentos, terrenos y oficinas en La Paz, en venta, alquiler y anticrético.">
+    <title>Propiedades · Sharaon Garcia</title>
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <header class="cabecera">
+      <a class="marca" href="index.html">
+        <img src="img/icono.svg" alt="" width="44" height="44">
+        <span>
+          <span class="marca-nombre">Sharaon Garcia</span>
+          <span class="marca-sub">Agente inmobiliaria · La Paz</span>
+        </span>
+      </a>
+
+      <div class="herramientas">
+        <button type="button" id="menu-toggle" aria-expanded="true" aria-controls="menu-principal">
+          <span aria-hidden="true">☰</span> Menú
+        </button>
+        <button type="button" id="tema-toggle" aria-pressed="false">Modo oscuro</button>
+      </div>
+
+      <nav id="menu-principal" aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="propiedades.html" aria-current="page">Propiedades</a></li>
+          <li><a href="contacto.html">Agenda una visita</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="contenido">
+      <div class="titulo-pagina">
+        <h1>Propiedades</h1>
+        <p class="resumen">Marca tus favoritas, ordénalas por cercanía y compara hasta tres.</p>
+      </div>
+
+      <p id="estado" class="estado" role="status"></p>
+
+      <!-- ── El catálogo ──────────────────────────────────────────────── -->
+      <section class="panel" aria-labelledby="titulo-catalogo">
+        <h2 id="titulo-catalogo">Catálogo</h2>
+
+        <div class="controles" role="search">
+          <div class="control">
+            <label for="buscador">Buscar</label>
+            <input type="search" id="buscador" placeholder="Zona o palabra" autocomplete="off">
+          </div>
+          <div class="control">
+            <label for="filtro-tipo">Tipo</label>
+            <select id="filtro-tipo">
+              <option value="todos">Todos</option>
+              <option value="casa">Casa</option>
+              <option value="departamento">Departamento</option>
+              <option value="terreno">Terreno</option>
+              <option value="oficina">Oficina</option>
+            </select>
+          </div>
+          <div class="control">
+            <label for="orden">Ordenar por</label>
+            <select id="orden">
+              <option value="destacadas">Destacadas primero</option>
+              <option value="precio-menor">Precio, de menor a mayor</option>
+              <option value="precio-mayor">Precio, de mayor a menor</option>
+              <option value="superficie">Superficie, de mayor a menor</option>
+              <option value="cercania" id="opcion-cercania" disabled>Cercanía</option>
+            </select>
+          </div>
+          <!-- Cuatro botones que funcionan como un interruptor: aria-pressed dice cuál está activo -->
+          <fieldset class="control chips">
+            <legend>Operación</legend>
+            <button type="button" data-operacion="todas" aria-pressed="true">Todas</button>
+            <button type="button" data-operacion="venta" aria-pressed="false">Venta</button>
+            <button type="button" data-operacion="alquiler" aria-pressed="false">Alquiler</button>
+            <button type="button" data-operacion="anticrético" aria-pressed="false">Anticrético</button>
+          </fieldset>
+        </div>
+
+        <div class="controles-extra">
+          <label class="casilla"><input type="checkbox" id="solo-favoritas"> Solo mis favoritas</label>
+          <button type="button" id="cerca" class="boton secundario">Ordenar por cercanía</button>
+        </div>
+        <p id="ubicacion" class="ayuda" role="status"></p>
+
+        <p id="contador" class="contador" aria-live="polite"></p>
+        <div id="lista-propiedades" class="rejilla"></div>
+      </section>
+
+      <!-- ── El comparador ────────────────────────────────────────────── -->
+      <section class="panel" aria-labelledby="titulo-comparar">
+        <h2 id="titulo-comparar">Compara hasta tres</h2>
+        <p>Arrastra una tarjeta hasta aquí, o toca su botón «Comparar».</p>
+
+        <!-- La zona donde se suelta (Drag & Drop) -->
+        <div id="comparar" class="zona-comparar">
+          <p id="comparar-vacio" class="vacio">Todavía no elegiste ninguna propiedad.</p>
+
+          <div id="comparar-lleno" hidden>
+            <div class="tabla-desplazable">
+              <table id="tabla-comparar">
+                <caption class="visualmente-oculto">Propiedades elegidas para comparar</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Propiedad</th>
+                    <th scope="col">Zona</th>
+                    <th scope="col">Operación</th>
+                    <th scope="col">Precio</th>
+                    <th scope="col">Tamaño</th>
+                    <th scope="col"><span class="visualmente-oculto">Acciones</span></th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+
+            <h3>Superficie</h3>
+            <!-- aria-hidden: los mismos datos están en la tabla de arriba -->
+            <canvas id="grafico" aria-hidden="true"></canvas>
+            <button type="button" id="vaciar" class="boton secundario">Vaciar la comparación</button>
+          </div>
+        </div>
+        <p id="comparar-aviso" class="mensaje" role="status"></p>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <p>Sharaon Garcia, agente inmobiliaria en La Paz.</p>
+      <p>Las propiedades, los precios y el número de contacto de este sitio son de ejemplo.</p>
+    </footer>
+
+    <script src="funciones.js"></script>
+    <script src="preferencias.js"></script>
+    <script src="navegacion.js"></script>
+    <script src="remoto.js"></script>
+    <script src="render.js"></script>
+    <script src="propiedades.js"></script>
+  </body>
+</html>

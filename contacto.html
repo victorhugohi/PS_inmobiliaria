@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Agenda una visita a una propiedad con Sharaon Garcia, agente inmobiliaria en La Paz.">
+    <title>Agenda una visita · Sharaon Garcia</title>
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <header class="cabecera">
+      <a class="marca" href="index.html">
+        <img src="img/icono.svg" alt="" width="44" height="44">
+        <span>
+          <span class="marca-nombre">Sharaon Garcia</span>
+          <span class="marca-sub">Agente inmobiliaria · La Paz</span>
+        </span>
+      </a>
+
+      <div class="herramientas">
+        <button type="button" id="menu-toggle" aria-expanded="true" aria-controls="menu-principal">
+          <span aria-hidden="true">☰</span> Menú
+        </button>
+        <button type="button" id="tema-toggle" aria-pressed="false">Modo oscuro</button>
+      </div>
+
+      <nav id="menu-principal" aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="propiedades.html">Propiedades</a></li>
+          <li><a href="contacto.html" aria-current="page">Agenda una visita</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="contenido">
+      <div class="titulo-pagina">
+        <h1>Agenda una visita</h1>
+        <p class="resumen">Elige la propiedad y el día. Te escribo por WhatsApp para confirmar la hora.</p>
+      </div>
+
+      <p id="estado" class="estado" role="status"></p>
+
+      <div class="columnas">
+        <section class="panel principal" aria-labelledby="titulo-form">
+          <h2 id="titulo-form">Tus datos</h2>
+          <p>Los campos con * son obligatorios.</p>
+
+          <!-- novalidate: la validación la hace contacto.js, con mensajes propios (Día 9) -->
+          <form id="form-visita" class="formulario" novalidate>
+            <div class="campo">
+              <label for="nombre">Nombre completo *</label>
+              <input type="text" id="nombre" name="nombre" autocomplete="name" enterkeyhint="next" aria-describedby="error-nombre" required>
+              <p id="error-nombre" class="error" aria-live="polite"></p>
+            </div>
+
+            <div class="campo">
+              <label for="celular">Celular *</label>
+              <input type="tel" id="celular" name="celular" inputmode="numeric" maxlength="8" autocomplete="tel-national" aria-describedby="ayuda-celular error-celular" required>
+              <p id="ayuda-celular" class="ayuda">8 dígitos, sin el +591.</p>
+              <p id="error-celular" class="error" aria-live="polite"></p>
+            </div>
+
+            <div class="campo ancho">
+              <label for="propiedad">Propiedad *</label>
+              <!-- Las opciones las agrega contacto.js desde datos.json -->
+              <select id="propiedad" name="propiedad" aria-describedby="error-propiedad" required>
+                <option value="">Elige una propiedad</option>
+              </select>
+              <p id="error-propiedad" class="error" aria-live="polite"></p>
+            </div>
+
+            <div class="campo">
+              <label for="fecha">Día de la visita *</label>
+              <input type="date" id="fecha" name="fecha" aria-describedby="error-fecha" required>
+              <p id="error-fecha" class="error" aria-live="polite"></p>
+            </div>
+
+            <fieldset class="campo">
+              <legend>Horario *</legend>
+              <label class="opcion"><input type="radio" name="horario" value="mañana"> Mañana, de 9:00 a 12:00</label>
+              <label class="opcion"><input type="radio" name="horario" value="tarde"> Tarde, de 14:00 a 19:00</label>
+              <p id="error-horario" class="error" aria-live="polite"></p>
+            </fieldset>
+
+            <div class="campo ancho">
+              <label for="mensaje">Algo que deba saber</label>
+              <textarea id="mensaje" name="mensaje" rows="3" maxlength="300" aria-describedby="quedan"></textarea>
+              <p id="quedan" class="ayuda" aria-live="polite"></p>
+            </div>
+
+            <div class="campo ancho">
+              <button type="submit" class="boton">Revisar mi pedido</button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="panel lateral" aria-labelledby="titulo-atencion">
+          <h2 id="titulo-atencion">Atención</h2>
+          <p id="horario-atencion"></p>
+          <p>Las visitas no tienen costo.</p>
+          <h3>Zonas</h3>
+          <ul id="zonas" class="zonas"></ul>
+        </aside>
+      </div>
+
+      <!-- ── Revisar antes de enviar (Día 18) ─────────────────────────── -->
+      <!-- method="dialog": cada botón cierra el dialog y deja su value en returnValue -->
+      <dialog id="revisar" aria-labelledby="titulo-revisar">
+        <form method="dialog">
+          <h2 id="titulo-revisar">¿Está todo bien?</h2>
+          <dl id="resumen-dialogo" class="resumen-dialogo"></dl>
+          <p>Al confirmar, el mensaje queda listo para enviarlo por WhatsApp.</p>
+          <div class="botones">
+            <button type="submit" value="corregir" class="boton secundario">Corregir</button>
+            <button type="submit" value="confirmar" class="boton">Confirmar</button>
+          </div>
+        </form>
+      </dialog>
+
+      <!-- Aparece después de confirmar -->
+      <section id="listo" class="panel exito" aria-labelledby="titulo-listo" tabindex="-1" hidden>
+        <h2 id="titulo-listo">Tu mensaje está listo</h2>
+        <p id="listo-texto"></p>
+        <p><a id="enlace-whatsapp" class="boton" href="https://wa.me/" target="_blank" rel="noopener">Abrir WhatsApp</a></p>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <p>Sharaon Garcia, agente inmobiliaria en La Paz.</p>
+      <p>Las propiedades, los precios y el número de contacto de este sitio son de ejemplo.</p>
+    </footer>
+
+    <script src="funciones.js"></script>
+    <script src="preferencias.js"></script>
+    <script src="navegacion.js"></script>
+    <script src="remoto.js"></script>
+    <script src="contacto.js"></script>
+  </body>
+</html>

@@ -1,0 +1,426 @@
+/* ═════════════════════════════════════════════════════════════════════════
+   Sharaon Garcia · Agente inmobiliaria
+   Mobile-first (Día 16): las reglas sin media query son las del celular, y
+   cada @media (min-width) agrega lo que cambia cuando hay más espacio.
+   ═════════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. Colores en custom properties (Día 3) ────────────────────────────
+   Todo usa estas variables. El modo oscuro solo las redefine: no se repite
+   ningún color en el resto del archivo. */
+:root {
+  --fondo: #f6f3ec;
+  --superficie: #ffffff;
+  --texto: #1f2a30;
+  --texto-suave: #4c5a62;
+  --primario: #0e5a6b;
+  --sobre-primario: #ffffff;
+  --acento: #a8481c;
+  --borde: #d8d1c4;
+  --exito: #2d6a3e;
+  --error: #b42318;
+  --sombra: 0 2px 10px rgb(0 0 0 / 0.08);
+  --radio: 0.75rem;
+  color-scheme: light;
+}
+
+:root[data-tema="oscuro"] {
+  --fondo: #111a1e;
+  --superficie: #1a252b;
+  --texto: #e8eef0;
+  --texto-suave: #b4c2c8;
+  --primario: #6cc3d3;
+  --sobre-primario: #0b1418;
+  --acento: #f0a37a;
+  --borde: #33444c;
+  --exito: #7fd39a;
+  --error: #ff9b8f;
+  --sombra: 0 2px 10px rgb(0 0 0 / 0.4);
+  color-scheme: dark;
+}
+
+/* ── 2. Base ────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+/* Ninguna imagen más ancha que su caja: sin esto aparece la barra horizontal */
+img, canvas { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3 { line-height: 1.2; margin: 0 0 0.6rem; }
+h1 { font-size: clamp(1.7rem, 5vw, 2.6rem); }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.1rem; }
+p { margin: 0 0 0.75rem; }
+
+a { color: var(--primario); }
+
+/* El foco se ve siempre que se navega con teclado (Día 18) */
+:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 2px;
+}
+
+/* Para el lector de pantalla: se lee, no se ve */
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* El enlace para saltar el menú aparece solo al recibir el foco */
+.saltar {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.75rem 1rem;
+  background: var(--superficie);
+  color: var(--texto);
+  border-radius: var(--radio);
+  z-index: 10;
+}
+.saltar:focus { top: 1rem; }
+
+/* ── 3. Botones y enlaces con forma de botón ─────────────────────────────
+   44 px de alto como mínimo: el tamaño de un dedo (Día 18). */
+.boton,
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  border-radius: var(--radio);
+  border: 2px solid var(--primario);
+  background: var(--primario);
+  color: var(--sobre-primario);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.boton.secundario,
+button.secundario,
+.chips button,
+.favorita,
+.herramientas button {
+  background: transparent;
+  color: var(--primario);
+}
+
+button[aria-pressed="true"] {
+  background: var(--primario);
+  color: var(--sobre-primario);
+}
+
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── 4. Cabecera y menú (Días 1, 4 y 18) ─────────────────────────────── */
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--superficie);
+  border-bottom: 1px solid var(--borde);
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  color: var(--texto);
+  text-decoration: none;
+}
+.marca-nombre { display: block; font-weight: 700; font-size: 1.15rem; }
+.marca-sub { display: block; font-size: 0.85rem; color: var(--texto-suave); }
+
+.herramientas { display: flex; gap: 0.5rem; }
+
+#menu-principal { flex-basis: 100%; }
+#menu-principal ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+#menu-principal a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border-radius: var(--radio);
+  font-weight: 600;
+  text-decoration: none;
+}
+#menu-principal a:hover { background: var(--fondo); }
+#menu-principal a[aria-current="page"] {
+  background: var(--primario);
+  color: var(--sobre-primario);
+}
+
+/* ── 5. El cuerpo de cada página ─────────────────────────────────────── */
+main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.titulo-pagina { margin: 0.5rem 0 1rem; }
+.resumen { color: var(--texto-suave); font-size: 1.05rem; }
+
+.panel {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.columnas { display: grid; gap: 1rem; }
+.columnas > * { min-width: 0; }
+
+.lateral h3 { margin-top: 1rem; }
+.zonas { padding-left: 1.2rem; }
+
+/* Los tres estados de la carga (Día 12) */
+.estado { padding: 0.75rem 1rem; border-radius: var(--radio); border: 1px solid var(--borde); }
+.estado.cargando { color: var(--texto-suave); }
+.estado.error { color: var(--error); border-color: var(--error); }
+
+.vacio { color: var(--texto-suave); font-style: italic; }
+.ayuda { color: var(--texto-suave); font-size: 0.9rem; }
+.mensaje { color: var(--exito); font-weight: 600; }
+.mensaje:empty, .ayuda:empty, .error:empty { display: none; }
+
+/* ── 6. Portada (Días 1 y 16) ────────────────────────────────────────── */
+.portada {
+  display: grid;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.portada-imagen { border-radius: var(--radio); width: 100%; }
+.acciones { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.pasos { padding-left: 1.25rem; }
+.pasos li { margin-bottom: 0.5rem; }
+
+/* ── 7. Las tarjetas, en una rejilla que se acomoda sola (Días 4 y 17) ──
+   auto-fill + minmax: entran tantas columnas como quepan, sin media query.
+   min(100%, 17rem) evita que la tarjeta desborde en pantallas de 320 px. */
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+}
+
+/* subgrid: las filas de todas las tarjetas se alinean entre sí, aunque una
+   descripción sea más larga que otra (Día 17) */
+.tarjeta {
+  display: grid;
+  grid-row: span 8;
+  grid-template-rows: subgrid;
+  gap: 0.35rem;
+  position: relative;
+  padding: 0 0 1rem;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  overflow: hidden;
+}
+.tarjeta > :not(img) { margin: 0 1rem; }
+.tarjeta img { width: 100%; aspect-ratio: 400 / 260; object-fit: cover; }
+.tarjeta h3 { margin-top: 0.25rem; margin-bottom: 0; }
+.tarjeta .zona { color: var(--texto-suave); }
+.tarjeta .precio { font-size: 1.3rem; font-weight: 700; color: var(--primario); }
+.tarjeta .descripcion { font-size: 0.95rem; }
+.tarjeta[draggable="true"] { cursor: grab; }
+
+.etiqueta {
+  justify-self: start;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+}
+
+/* «Reservada»: va sobre la imagen, arriba a la derecha */
+.reservada-aviso {
+  position: absolute;
+  top: 0.75rem;
+  right: 0;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--acento);
+  color: var(--superficie);
+  font-weight: 700;
+}
+.reservada img { filter: grayscale(0.7); }
+
+.tarjeta-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-self: end;
+}
+
+/* ── 8. Controles del catálogo (Día 9) ───────────────────────────────── */
+.controles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.control { display: grid; gap: 0.25rem; align-content: start; }
+.control label, .campo > label, legend { font-weight: 600; }
+
+.chips { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chips legend { margin-bottom: 0.25rem; }
+
+.controles-extra { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.contador { color: var(--texto-suave); margin-top: 0.5rem; }
+
+/* 16 px en los campos: con menos, el celular hace zoom al tocarlos */
+input, select, textarea {
+  font: inherit;
+  font-size: 1rem;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--borde);
+  border-radius: 0.5rem;
+  background: var(--superficie);
+  color: var(--texto);
+  width: 100%;
+}
+input[type="checkbox"], input[type="radio"] { width: 1.2rem; min-height: 0; accent-color: var(--primario); }
+
+.casilla, .opcion {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+/* ── 9. El comparador (Día 14) ───────────────────────────────────────── */
+.zona-comparar {
+  padding: 1rem;
+  border: 2px dashed var(--borde);
+  border-radius: var(--radio);
+  margin-bottom: 0.75rem;
+}
+.zona-comparar.encima { border-color: var(--primario); background: var(--fondo); }
+
+/* La tabla se desplaza dentro de su caja: la página no. position: relative
+   retiene a los textos .visualmente-oculto (absolute), que si no se escapan
+   y vuelven a crear la barra horizontal. */
+.tabla-desplazable { overflow-x: auto; margin-bottom: 1rem; position: relative; }
+table { border-collapse: collapse; width: 100%; min-width: 36rem; }
+th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--borde); vertical-align: top; }
+thead th { font-size: 0.9rem; color: var(--texto-suave); }
+
+#grafico { width: 100%; margin-bottom: 1rem; }
+
+/* ── 10. Preguntas frecuentes (Día 11) ───────────────────────────────── */
+.preguntas h3 { margin: 0 0 0.5rem; font-size: 1rem; }
+.acordeon {
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  background: var(--fondo);
+  color: var(--texto);
+  border-color: var(--borde);
+}
+.acordeon::after { content: "+"; font-size: 1.3rem; }
+.acordeon[aria-expanded="true"]::after { content: "−"; }
+.respuesta { padding: 0 0.5rem 0.5rem; }
+
+/* ── 11. Formulario (Días 2, 9 y 18) ─────────────────────────────────────
+   Cada campo ocupa una columna; con espacio, se ponen de a dos sin media
+   query. .ancho ocupa la fila entera. */
+.formulario {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.25rem 1rem;
+}
+.campo { display: grid; gap: 0.3rem; align-content: start; margin-bottom: 0.5rem; }
+fieldset.campo { border: 0; padding: 0; margin: 0 0 0.5rem; }
+.campo.ancho { grid-column: 1 / -1; }
+
+.error { color: var(--error); font-weight: 600; margin: 0; }
+[aria-invalid="true"] { border-color: var(--error); }
+
+dialog {
+  width: min(32rem, calc(100% - 2rem));
+  border: 0;
+  border-radius: var(--radio);
+  padding: 1.25rem;
+  background: var(--superficie);
+  color: var(--texto);
+}
+dialog::backdrop { background: rgb(0 0 0 / 0.55); }
+.resumen-dialogo { display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 1rem; }
+.resumen-dialogo dt { font-weight: 700; }
+.resumen-dialogo dd { margin: 0; overflow-wrap: anywhere; }
+.botones { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: flex-end; }
+
+.exito { border-color: var(--exito); }
+.exito:focus { outline: 3px solid var(--exito); }
+
+/* ── 12. Pie ─────────────────────────────────────────────────────────── */
+.pie {
+  max-width: 72rem;
+  margin: 1rem auto 0;
+  padding: 1.5rem 1rem 2rem;
+  border-top: 1px solid var(--borde);
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+/* ── 13. hidden gana siempre ─────────────────────────────────────────────
+   hidden trae display: none desde la hoja del navegador, y cualquier regla
+   del autor con display le gana. Esta regla lo devuelve a su lugar. */
+[hidden] { display: none; }
+
+/* ── 14. Con más espacio ─────────────────────────────────────────────── */
+@media (min-width: 48rem) {
+  /* El menú se ve siempre y en una fila: el botón ya no hace falta.
+     #menu-principal[hidden] le gana a [hidden] por especificidad. */
+  #menu-toggle { display: none; }
+  #menu-principal, #menu-principal[hidden] { display: block; flex-basis: auto; }
+  #menu-principal ul { flex-direction: row; }
+  .cabecera { flex-wrap: nowrap; }
+  .herramientas { order: 3; }
+
+  main { padding: 1.5rem; }
+  .portada { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 60rem) {
+  .columnas { grid-template-columns: 1fr 18rem; align-items: start; }
+}
+
+/* Quien pidió menos movimiento en su sistema, no ve animaciones */
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto; transition: none; animation: none; }
+}
