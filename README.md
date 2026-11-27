@@ -12,13 +12,18 @@ favoritas y compararlas, y arma el pedido de visita listo para enviarlo por What
 propiedades, los precios y el número de contacto son de ejemplo.
 
 ## Cómo correrlo
-Con un servidor local, nunca con doble clic (el `fetch` de `datos.json` falla con `file://`):
+Desde el Día 12 de Proyecto de Software, los datos salen de la base MySQL por PHP, así que se abre
+con XAMPP (Apache y MySQL encendidos), nunca con doble clic ni con Live Server:
 
-```bash
-python3 -m http.server 8000      # y abrir http://localhost:8000
-```
+1. La carpeta va dentro de `htdocs` con el nombre `sharaon` (`C:\xampp\htdocs\sharaon`; en Linux,
+   `/opt/lampp/htdocs/sharaon`).
+2. Se importa `esquema.sql` en phpMyAdmin (o con `mysql -u root < esquema.sql`). Crea la base
+   `sharaon` desde cero: si ya existía, la borra.
+3. Se copia `conexion.ejemplo.php` como `conexion.php` y se completa el usuario (en XAMPP, `root`
+   con la clave vacía). `conexion.php` no va a git.
+4. Se abre `http://localhost/sharaon/`.
 
-O con Live Server en el editor. Funciona sin internet: jQuery está en la carpeta del proyecto.
+Funciona sin internet: jQuery está en la carpeta del proyecto.
 
 ## Las tres páginas
 
@@ -34,11 +39,15 @@ Las tres comparten la cabecera con el menú accesible y el botón del modo oscur
 
 | Archivo | Qué hace |
 |---|---|
-| `datos.json` | la agente, las zonas con sus coordenadas y las 9 propiedades |
+| `esquema.sql` | la base `sharaon`: zonas, propiedades y pedidos de visita, con los datos de ejemplo (Día 11 de PS) |
+| `conexion.php` | la conexión PDO a la base; no va a git, a git va `conexion.ejemplo.php` (Día 12 de PS) |
+| `propiedades.php` | las propiedades de la base en JSON, con la misma forma que `datos.json`; `?operacion=` filtra (Día 12 de PS) |
+| `visitas.php` | lista las visitas pendientes de un día y registra un pedido de visita, validado en el servidor (Día 12 de PS) |
+| `datos.json` | los datos del módulo pasado; quedan como referencia del contrato |
 | `funciones.js` | lógica sin DOM: formato del precio, distancia entre dos puntos, fechas en hora local |
 | `preferencias.js` | `localStorage` con `try/catch`: favoritas, filtros y tema; el modo oscuro |
 | `navegacion.js` | el menú plegable del celular: `aria-expanded`, `aria-controls` y Escape |
-| `remoto.js` | `fetch` de `datos.json` con los tres estados: cargando, listo y error |
+| `remoto.js` | `fetch` de `propiedades.php` con los tres estados: cargando, listo y error |
 | `render.js` | la tarjeta de una propiedad y el botón de favorita, que usan dos páginas |
 | `inicio.js`, `propiedades.js`, `contacto.js` | lo propio de cada página |
 | `estilos.css` | mobile-first, custom properties, Flexbox, Grid, `subgrid` y el modo oscuro |
@@ -48,7 +57,7 @@ Las tres comparten la cabecera con el menú accesible y el botón del modo oscur
 - **Layout:** Flexbox en la cabecera y en los botones de cada tarjeta. Grid en el catálogo, con
   `repeat(auto-fill, minmax(min(100%, 17rem), 1fr))`, y en el formulario. Las tarjetas usan
   `subgrid`, así el precio y los botones quedan alineados aunque una descripción sea más larga.
-- **Datos:** el HTML del catálogo llega vacío y `render.js` lo llena desde `datos.json`.
+- **Datos:** el HTML del catálogo llega vacío y `render.js` lo llena con lo que devuelve `propiedades.php`.
 - **APIs del navegador:** Geolocation para ordenar por cercanía, Drag & Drop para llevar una
   tarjeta al comparador, Canvas para el gráfico de superficies, y `localStorage` y
   `sessionStorage`.

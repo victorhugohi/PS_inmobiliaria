@@ -14,7 +14,14 @@
 -- anota en un cuaderno. Es el problema central del proyecto (RF-01 a RF-07).
 -- ═══════════════════════════════════════════════════════════════════════════
 
-CREATE DATABASE IF NOT EXISTS sharaon
+-- DROP primero: así el script se puede volver a importar las veces que haga
+-- falta (al corregir una tabla, al cambiar los datos de ejemplo). Borra todo lo
+-- que había en la base, también los pedidos de visita: sirve mientras se
+-- desarrolla, nunca con los datos reales de la agente (para eso, el respaldo
+-- del Día 16).
+DROP DATABASE IF EXISTS sharaon;
+
+CREATE DATABASE sharaon
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
@@ -100,7 +107,8 @@ CREATE TABLE pedidos_visita (
 -- en otro incremento, si el tiempo alcanza.
 
 -- ── Datos iniciales ─────────────────────────────────────────────────────────
--- Los mismos del datos.json de la página.
+-- Los mismos del datos.json de la página, también la imagen y la descripción:
+-- sin ellas, la página del Día 12 mostraría las tarjetas sin foto y sin texto.
 
 INSERT INTO zonas (nombre, lat, lon) VALUES
   ('Sopocachi',    -16.5105, -68.1265),
@@ -112,16 +120,25 @@ INSERT INTO zonas (nombre, lat, lon) VALUES
   ('Irpavi',       -16.5250, -68.0830),
   ('San Miguel',   -16.5420, -68.0780);
 
-INSERT INTO propiedades (titulo, tipo, operacion, zona_id, precio, moneda, dormitorios, banos, superficie, estado, destacada) VALUES
-  ('Departamento con vista a la ciudad', 'departamento', 'venta',       1, 115000, 'USD', 3, 2, 120, 'disponible', TRUE),
-  ('Casa con jardín',                    'casa',         'venta',       4, 210000, 'USD', 4, 3, 280, 'disponible', TRUE),
-  ('Departamento recién pintado',        'departamento', 'anticrético', 2,  30000, 'USD', 2, 1,  85, 'disponible', TRUE),
-  ('Departamento amoblado',              'departamento', 'alquiler',    5,   3500, 'Bs',  2, 2,  90, 'disponible', FALSE),
-  ('Casa de dos plantas',                'casa',         'venta',       3,  98000, 'USD', 3, 2, 160, 'disponible', FALSE),
-  ('Terreno para construir',             'terreno',      'venta',       6, 135000, 'USD', 0, 0, 400, 'disponible', FALSE),
-  ('Oficina en edificio corporativo',    'oficina',      'alquiler',    8,   4200, 'Bs',  0, 1,  70, 'reservada',  FALSE),
-  ('Monoambiente para estudiantes',      'departamento', 'alquiler',    2,   1800, 'Bs',  1, 1,  35, 'disponible', FALSE),
-  ('Casa en condominio',                 'casa',         'anticrético', 7,  45000, 'USD', 3, 2, 150, 'disponible', FALSE);
+INSERT INTO propiedades (titulo, tipo, operacion, zona_id, precio, moneda, dormitorios, banos, superficie, estado, destacada, imagen, descripcion) VALUES
+  ('Departamento con vista a la ciudad', 'departamento', 'venta', 1, 115000, 'USD', 3, 2, 120, 'disponible', TRUE,
+   'img/departamento.svg', 'Piso 7, balcón, garaje y baulera. A dos cuadras de la plaza Abaroa.'),
+  ('Casa con jardín', 'casa', 'venta', 4, 210000, 'USD', 4, 3, 280, 'disponible', TRUE,
+   'img/casa.svg', 'Dos plantas, jardín de 80 m², garaje para dos autos.'),
+  ('Departamento recién pintado', 'departamento', 'anticrético', 2, 30000, 'USD', 2, 1, 85, 'disponible', TRUE,
+   'img/departamento.svg', 'Cerca del estadio, con cocina equipada. Contrato por dos años.'),
+  ('Departamento amoblado', 'departamento', 'alquiler', 5, 3500, 'Bs', 2, 2, 90, 'disponible', FALSE,
+   'img/departamento.svg', 'Muebles nuevos, lavandería en el edificio y seguridad las 24 horas.'),
+  ('Casa de dos plantas', 'casa', 'venta', 3, 98000, 'USD', 3, 2, 160, 'disponible', FALSE,
+   'img/casa.svg', 'Terraza con vista al Illimani, cerca de la avenida principal.'),
+  ('Terreno para construir', 'terreno', 'venta', 6, 135000, 'USD', 0, 0, 400, 'disponible', FALSE,
+   'img/terreno.svg', 'Plano, con papeles al día y servicios básicos en la puerta.'),
+  ('Oficina en edificio corporativo', 'oficina', 'alquiler', 8, 4200, 'Bs', 0, 1, 70, 'reservada', FALSE,
+   'img/oficina.svg', 'Planta libre, dos parqueos y sala de reuniones compartida.'),
+  ('Monoambiente para estudiantes', 'departamento', 'alquiler', 2, 1800, 'Bs', 1, 1, 35, 'disponible', FALSE,
+   'img/departamento.svg', 'A diez minutos a pie de la UMSA, con internet incluido.'),
+  ('Casa en condominio', 'casa', 'anticrético', 7, 45000, 'USD', 3, 2, 150, 'disponible', FALSE,
+   'img/casa.svg', 'Condominio cerrado con áreas verdes y parque infantil.');
 
 INSERT INTO pedidos_visita (nombre, celular, propiedad_id, fecha, franja) VALUES
   ('Juan Pérez',  '71234567', 1, CURDATE(),                     'mañana'),
