@@ -9,8 +9,8 @@
 //   POST visitas.php                          registrar un pedido (JSON)
 //   POST visitas.php?accion=atender&id=3      marcarlo como atendido
 //
-// El formulario de contacto.html todavía no lo usa: eso es el Día 13. Hoy se
-// prueba con curl (ver el final del archivo).
+// Desde el Día 13 lo usa el formulario de contacto.html (contacto.js). También
+// se puede probar con curl (ver el final del archivo).
 
 require 'conexion.php';
 
@@ -118,6 +118,10 @@ if ($metodo === 'POST') {
     $hoy = $pdo->query('SELECT CURDATE()')->fetchColumn();
     if ($fecha < $hoy) {
         responder(400, ['error' => 'La fecha de la visita no puede ser anterior a hoy', 'campo' => 'fecha']);
+    }
+    // Los domingos no hay visitas (la misma regla de la página, aquí la que vale)
+    if (date('w', strtotime($fecha)) === '0') {
+        responder(400, ['error' => 'Los domingos no hay visitas', 'campo' => 'fecha']);
     }
     if (!in_array($franja, ['mañana', 'tarde'], true)) {
         responder(400, ['error' => 'La franja tiene que ser mañana o tarde', 'campo' => 'franja']);

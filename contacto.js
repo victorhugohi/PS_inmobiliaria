@@ -1,9 +1,11 @@
 // ── Agenda una visita ───────────────────────────────────────────────────
 // El formulario se valida mientras se escribe (Día 9), se revisa en un
-// <dialog> (Día 18) y arma el mensaje de WhatsApp.
+// <dialog> (Día 18), se guarda en la base por visitas.php (Día 13 de PS) y
+// arma el mensaje de WhatsApp.
 //
-// El pedido no se guarda en ningún lado: la página no tiene dónde guardarlo.
-// Por eso se manda por WhatsApp, y la agente lo anota a mano.
+// Antes el pedido no se guardaba en ningún lado y la agente lo anotaba a mano.
+// Desde el Día 13 de PS queda en la tabla pedidos_visita; WhatsApp sigue para
+// acordar la hora exacta.
 
 const form = document.querySelector("#form-visita");
 const campos = {
@@ -96,24 +98,66 @@ function filasDelPedido() {
   return filas;
 }
 
-// ── 4. Confirmar: se arma el enlace de WhatsApp ─────────────────────────
-// wa.me abre WhatsApp con el texto escrito. encodeURIComponent convierte los
-// espacios, tildes y saltos de línea en algo que puede ir en una dirección.
-dialogo.addEventListener("close", () => {
+// ── 4. Confirmar: se guarda en la base ──────────────────────────────────
+// fetch con POST y el pedido en JSON. visitas.php vuelve a validar todo: la
+// validación de esta página ayuda a la persona, la del servidor es la que vale.
+dialogo.addEventListener("close", async () => {
   if (dialogo.returnValue !== "confirmar") return;
 
+  const pedido = {
+    nombre: campos.nombre.value.trim(),
+    celular: campos.celular.value,
+    propiedad_id: Number(campos.propiedad.value),
+    fecha: campos.fecha.value,
+    franja: form.elements.horario.value,
+  };
+  const boton = form.querySelector("[type=submit]");
+  boton.disabled = true;   // que un doble clic no guarde el pedido dos veces
+
+  try {
+    const respuesta = await fetch("visitas.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(pedido),
+    });
+    const cuerpo = await respuesta.json();
+
+    // fetch no falla con un 400: el error del servidor se mira a mano, y se
+    // marca el campo que dice el PHP
+    if (!respuesta.ok) {
+      const campo = { propiedad_id: "propiedad", franja: "horario" }[cuerpo.campo] ?? cuerpo.campo;
+      const destino = document.querySelector(`#error-${campo}`) ?? document.querySelector("#error-nombre");
+      destino.textContent = cuerpo.error ?? "No se pudo registrar el pedido.";
+      (campos[campo] ?? form.elements.horario[0]).focus();
+      return;
+    }
+    mostrarListo(`Tu pedido quedó registrado con el número ${cuerpo.id}.`);
+
+  } catch (error) {
+    // sin red o con el servidor caído: no se pierde el pedido, va por WhatsApp
+    console.error("No se pudo guardar el pedido:", error);
+    mostrarListo("No se pudo registrar el pedido en este momento.");
+  } finally {
+    boton.disabled = false;
+  }
+});
+
+// ── 5. Listo: el enlace de WhatsApp para acordar la hora ────────────────
+// wa.me abre WhatsApp con el texto escrito. encodeURIComponent convierte los
+// espacios, tildes y saltos de línea en algo que puede ir en una dirección.
+function mostrarListo(estado) {
   const texto = ["Hola, quiero visitar una propiedad.", ...filasDelPedido().map(([e, v]) => `${e}: ${v}`)].join("\n");
   const enlace = document.querySelector("#enlace-whatsapp");
   enlace.href = `https://wa.me/591${datos.agente.whatsapp}?text=${encodeURIComponent(texto)}`;
 
   document.querySelector("#listo-texto").textContent =
-    `Gracias, ${campos.nombre.value.trim()}. Toca el botón para enviar el mensaje; te respondo para confirmar la hora.`;
+    `Gracias, ${campos.nombre.value.trim()}. ${estado} Toca el botón para enviarme el mensaje; te respondo para confirmar la hora.`;
   const listo = document.querySelector("#listo");
   listo.hidden = false;
   listo.focus();
-});
+}
 
-// ── 5. Arrancar: las opciones y la propiedad que llega en la dirección ──
+// ── 6. Arrancar: las opciones y la propiedad que llega en la dirección ──
 // Desde una tarjeta se llega con contacto.html?propiedad=3: esa queda elegida.
 async function iniciar() {
   datos = await cargarDatos();
